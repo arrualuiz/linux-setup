@@ -14,7 +14,7 @@ for k in desktop-effects desktop-effects-workspace desktop-effects-on-dialogs de
 done
 gsettings set org.cinnamon.desktop.interface enable-animations false
 
-echo "==> Lançadores do Chrome (Arrua, PUC, UFPR, arrualuiz e oarrualuiz), do Jupyter, do Paseo e dos projetos"
+echo "==> Lançadores do Chrome (Arrua, PUC, UFPR, Contas e Estudos), do Jupyter, do Paseo e dos projetos"
 mkdir -p $A ~/.local/share/icons/chrome-perfis
 cp $C/icones/*.png ~/.local/share/icons/chrome-perfis/
 cp $C/aplicativos/*.desktop $A/

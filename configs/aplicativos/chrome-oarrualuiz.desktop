@@ -1,10 +1,10 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Chrome oarrualuiz
-Comment=Google Chrome – conta oarrualuiz@gmail.com
+Name=Chrome Estudos
+Comment=Google Chrome – Estudos (conta oarrualuiz)
 Exec=/usr/bin/google-chrome-stable --user-data-dir=/home/arrua/.config/chrome-oarrualuiz --class=ChromeOarrualuiz %U
-Icon=/home/arrua/.local/share/icons/chrome-perfis/oarrualuiz.png
+Icon=/home/arrua/.local/share/icons/chrome-perfis/estudos.png
 Terminal=false
 Categories=Network;WebBrowser;
 StartupNotify=true
