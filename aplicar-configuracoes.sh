@@ -14,7 +14,7 @@ for k in desktop-effects desktop-effects-workspace desktop-effects-on-dialogs de
 done
 gsettings set org.cinnamon.desktop.interface enable-animations false
 
-echo "==> Lançadores do Chrome (Arrua, PUC, UFPR e Contas), do Jupyter, do Paseo e dos projetos"
+echo "==> Lançadores do Chrome (Arrua, PUC, UFPR, arrualuiz e oarrualuiz), do Jupyter, do Paseo e dos projetos"
 mkdir -p $A ~/.local/share/icons/chrome-perfis
 cp $C/icones/*.png ~/.local/share/icons/chrome-perfis/
 cp $C/aplicativos/*.desktop $A/
@@ -29,7 +29,7 @@ echo "==> Ícones na área de trabalho (nos dois monitores: os atalhos dos sites
 gsettings set org.nemo.desktop desktop-layout 'true::true'
 # os projeto-*.desktop ficam só no menu: na área de trabalho, desde 16/11, quem abre o VS Code de cada projeto são os
 # atalhos dos sites ("Casamento - trabalhar (VS Code)"), que o pastas-de-projetos monta
-for f in chrome-pessoal chrome-puc chrome-ufpr chrome-contas jupyter-lab; do
+for f in chrome-pessoal chrome-puc chrome-ufpr chrome-contas chrome-oarrualuiz jupyter-lab; do
   cp $A/$f.desktop "$D/"; chmod +x "$D/$f.desktop"
   gio set "$D/$f.desktop" metadata::trusted true 2>/dev/null || true
 done

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Chrome oarrualuiz
+Comment=Google Chrome – conta oarrualuiz@gmail.com
+Exec=/usr/bin/google-chrome-stable --user-data-dir=/home/arrua/.config/chrome-oarrualuiz --class=ChromeOarrualuiz %U
+Icon=/home/arrua/.local/share/icons/chrome-perfis/oarrualuiz.png
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+StartupWMClass=ChromeOarrualuiz

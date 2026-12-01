@@ -57,7 +57,8 @@ Serve de guia caso eu formate ou troque de PC, e de diário dos problemas que j�
   - **Chrome Arrua** (`~/.config/google-chrome`, o Chrome normal): `luizarrua16@gmail.com`.
   - **Chrome PUC** (`~/.config/chrome-puc`, ou **Ctrl+Alt+P**): **`dev.luizarrua@gmail.com`**.
   - **Chrome UFPR** (`~/.config/chrome-ufpr`): a conta `oluizarrua`.
-  - **Chrome Contas** (`~/.config/chrome-contas`): a conta `arrualuiz`.
+  - **Chrome arrualuiz** (`~/.config/chrome-contas`, atalho `chrome-contas.desktop`): a conta `arrualuiz@gmail.com`. Até 01/12/2026 o botão se chamava "Contas"; a pasta e a classe ficaram com o nome antigo pra não quebrar o fixado na barra.
+  - **Chrome oarrualuiz** (`~/.config/chrome-oarrualuiz`): a conta `oarrualuiz@gmail.com` (desde 01/12/2026). Os dois têm o ícone roxo: roxo = uma das minhas contas `arrualuiz`.
   - Não adicionar perfis novos dentro de um Chrome (o "Adicionar perfil" do Chrome): eles caem no mesmo botão. Para outra conta, criar outro Chrome separado, como está em [Problemas que já resolvi](#-problemas-que-já-resolvi).
 - **Google Agenda:** bloquear as notificações no Chrome Pessoal em `chrome://settings/content/notifications`.
 - **Driver da NVIDIA:** abrir o Gerenciador de drivers, escolher o `nvidia-driver-*-open` recomendado, aplicar e reiniciar. Se a tela travar no meio, ver [Problemas que já resolvi](#-problemas-que-já-resolvi).
@@ -122,7 +123,7 @@ Serve de guia caso eu formate ou troque de PC, e de diário dos problemas que j�
   - **Pastas "Últimos projetos" e "Faculdade"** na área de trabalho, com o mesmo tipo de atalho (ícone do VS Code). "Últimos projetos" tem todo repositório do `~/dev` com commit desde 01/09/2026 ou com arquivo sem commit, do mais recente pro mais antigo (28 em 29/10). "Faculdade" tem uma entrada por matéria do último período da PUCPR (o nome vem do título do `revisao-*.md`; abre a pasta `pucpr/ads`, onde fica o `instrucoes-revisao.md`), a da UFPR e os links "Arquivos PUCPR" e "Arquivos UFPR" (o antigo link "Faculdade" virou essa pasta). Quem monta as duas é o `configs/bin/pastas-de-projetos`. Rodar `pastas-de-projetos` de novo atualiza a lista; `pastas-de-projetos 2026-10-01` muda a data de corte.
   - **Atalhos dos sites (16/11/2026), soltos na área de trabalho** (eu arrumo no segundo monitor): dois por projeto, um que abre o site no navegador ("Casamento - site"; o STIGPR e o financeiro têm mais de um) e um "Casamento - trabalhar (VS Code)", igual aos de cima, os dois com o ícone do projeto. O arquivo é reescrito no lugar, então rodar de novo não tira o atalho da posição. A lista dos endereços fica no `SITES.md` do caderno (`rascunhos-e-anotacoes`, privado), e não aqui, porque este repositório é público e alguns endereços não são. Também é o `pastas-de-projetos` que monta, a partir da tabela "## Sites" daquele arquivo: site novo é uma linha nova lá e rodar `pastas-de-projetos`.
   - Rodar o `abrir-projeto` de dentro de um terminal do VS Code não serve pra testar: o link vai pra janela daquele terminal. Testar pelo atalho mesmo.
-- **Apps fixados no monitor 1:** Terminal, Chrome Arrua, Chrome Contas, Chrome PUC, Chrome UFPR, Jupyter Lab, VS Code, IntelliJ, PyCharm, Android Studio, DBeaver.
+- **Apps fixados no monitor 1:** Terminal, Chrome Arrua, Chrome PUC, Chrome UFPR, Chrome arrualuiz, Chrome oarrualuiz, Jupyter Lab, VS Code, IntelliJ, PyCharm, Android Studio, DBeaver.
 
 ---
 
@@ -272,7 +273,7 @@ No teclado HyperX Alloy Core RGB, volume e mudo funcionavam, mas tocar/pausar, p
 | `ajustar-sistema.sh` | Boot (GRUB), nome do PC, zram (swap comprimida na RAM), remoção de sobras de notebook (precisa de `sudo`) |
 | `aplicar-configuracoes.sh` | Barras, Pomodoro, setinha da bandeja, saída de som, atalhos, ícones, lançadores, som, energia, aceleração de vídeo |
 | `configs/cinnamon/` | Barras de tarefas (16/17.json), painéis, atalhos (`atalhos.dconf`), setinha da bandeja (`setinha/`), relógio (`relogio/`), applet de trocar a saída de som (`saida-de-som/`), sino de notificações (`notificacoes/`) |
-| `configs/aplicativos/` + `configs/icones/` | Lançadores dos Chromes (Arrua, PUC, UFPR e Contas), do Jupyter, do Paseo e dos projetos (`projeto-*.desktop`) |
+| `configs/aplicativos/` + `configs/icones/` | Lançadores dos Chromes (Arrua, PUC, UFPR, arrualuiz e oarrualuiz), do Jupyter, do Paseo e dos projetos (`projeto-*.desktop`) |
 | `configs/bin/` | Scripts dos atalhos: `smile-auto-fechar` (Super + .) e `abrir-projeto` (atalhos de projeto) e `pastas-de-projetos` (pastas "Últimos projetos" e "Faculdade", e os atalhos dos sites) e `teclas-de-midia` (tocar/pausar, próxima e anterior no player certo) |
 | `configs/wireplumber/` | Nomes amigáveis do som (só serve com o mesmo hardware) |
 | `configs/autostart/` | CopyQ abrindo junto com o sistema |
