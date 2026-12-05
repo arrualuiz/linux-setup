@@ -55,6 +55,15 @@ fi
 if command -v flatpak >/dev/null; then
     echo "  restos de Flatpak"
     flatpak uninstall --unused -y 2>/dev/null | tail -1
+    # Pacote da NVIDIA de driver antigo: fica fixado e o --unused não tira.
+    atual=$(sed -n 's/.*Kernel Module.*  \([0-9.]*\)  .*/\1/p' /proc/driver/nvidia/version 2>/dev/null | tr . -)
+    if [ -n "$atual" ]; then
+        for velho in $(flatpak list --runtime --columns=application | grep '^org.freedesktop.Platform.GL.nvidia-' | grep -v "nvidia-$atual$"); do
+            echo "  pacote de driver antigo: $velho"
+            flatpak pin --remove "runtime/$velho/x86_64/1.4" >/dev/null 2>&1
+            flatpak uninstall -y --noninteractive "$velho" >/dev/null 2>&1
+        done
+    fi
 fi
 
 # 4. Como o PC está.
