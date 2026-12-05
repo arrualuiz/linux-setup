@@ -160,6 +160,17 @@ Quem guarda o histórico é o **`vigia-temperatura`**, um serviço do usuário q
 
 Só avisa de novo depois de esfriar 5 °C. Os limites ficam no começo de `configs/bin/vigia-temperatura`. Para desligar: `systemctl --user disable --now vigia-temperatura`.
 
+### 🧹 Limpar o PC
+
+Atalho **Limpar o PC** na área de trabalho (dois cliques), que roda o `limpar-pc.sh` num terminal. Criei em 05/12/2026, com o disco em 92%.
+
+- **Apaga só o que se refaz sozinho:** o cache dos Chromes (páginas e imagens guardadas; as contas, senhas, favoritos, histórico e abas ficam em `~/.config` e não são tocados), o do pip, as miniaturas e o cache de shaders. Se tiver Chrome aberto, ele pede pra fechar ou pular.
+- **Com a minha senha:** `apt clean` (instaladores baixados), `apt autoremove` (pacotes que sobraram; o kernel atual e o anterior ficam) e o log do sistema com mais de 4 semanas. Sem senha: os restos de Flatpak (como o pacote do driver antigo da NVIDIA).
+- **No fim mostra:** quanto liberou, se tem atualização esperando, as temperaturas agora e a tendência dos últimos 7 dias contra os 7 anteriores (do histórico do `vigia-temperatura`).
+- **Não mexe:** na lixeira (só mostra o tamanho), nos Downloads, nos projetos e no Playwright.
+
+Se o atalho sumir, é um `.desktop` com `Exec=gnome-terminal --title="Limpar o PC" -- bash ~/dev/linux-setup/limpar-pc.sh` e ícone `edit-clear-all`.
+
 ### 🔔 Aviso no celular quando o PC liga
 
 O **`avisa-pc-ligou`** é um serviço do usuário que manda uma notificação pelo app **ntfy** quando o PC liga e também quando acorda da suspensão, que é o mais comum aqui. O aviso diz a hora e quanto tempo ele ficou suspenso. Sem internet na hora, ele espera e manda depois, com a hora certa.
@@ -271,6 +282,7 @@ No teclado HyperX Alloy Core RGB, volume e mudo funcionavam, mas tocar/pausar, p
 | `instalar-dev.sh` | Programas via apt (precisa de `sudo`) |
 | `instalar-usuario.sh` | Flatpaks, Node, Jupyter, Toolbox, Paseo, Git (sem senha) |
 | `ajustar-sistema.sh` | Boot (GRUB), nome do PC, zram (swap comprimida na RAM), remoção de sobras de notebook (precisa de `sudo`) |
+| `limpar-pc.sh` | Faxina de dois cliques (atalho **Limpar o PC** na área de trabalho): ver [Limpar o PC](#-limpar-o-pc) |
 | `aplicar-configuracoes.sh` | Barras, Pomodoro, setinha da bandeja, saída de som, atalhos, ícones, lançadores, som, energia, aceleração de vídeo |
 | `configs/cinnamon/` | Barras de tarefas (16/17.json), painéis, atalhos (`atalhos.dconf`), setinha da bandeja (`setinha/`), relógio (`relogio/`), applet de trocar a saída de som (`saida-de-som/`), sino de notificações (`notificacoes/`) |
 | `configs/aplicativos/` + `configs/icones/` | Lançadores dos Chromes (Arrua, PUC, UFPR, Contas e Estudos), do Jupyter, do Paseo e dos projetos (`projeto-*.desktop`) |
