@@ -183,13 +183,19 @@ O **`sessao`** (`configs/bin/sessao`) fotografa o que está aberto e reabre depo
 
 ### 🔄 Reiniciar o Chrome travado (18/12/2026)
 
-Atalho **Reiniciar Chrome** na área de trabalho (`configs/bin/chrome-reiniciar`). Fiz depois que o Chrome travou com muita aba aberta. Ele:
+Dois atalhos na área de trabalho, os dois usando o `configs/bin/chrome-reiniciar`. Fiz depois que o Chrome travou com muita aba aberta.
 
-1. roda `sessao guardar` (guarda uma cópia das abas);
-2. fecha o Chrome e, se ele não fechar em 15 segundos, força;
-3. abre de novo com `--restore-last-session` e a rolagem pela rodinha ligada (`--enable-blink-features=MiddleClickAutoscroll`), igual ao atalho do Chrome Arrua.
+- **Reiniciar Chrome Arrua** (`chrome-reiniciar`): fecha só o Chrome Arrua, que é o processo principal do `chrome` sem `--user-data-dir`. Os outros continuam abertos.
+- **Reiniciar todos os Chromes** (`chrome-reiniciar --todos`): fecha todos os que estiverem abertos (Arrua, PUC, UFPR, Contas, Estudos) e reabre só esses.
 
-Só fecha o Chrome Arrua: ele procura o processo principal do `chrome` que não tem `--user-data-dir`. Os outros Chromes (PUC, UFPR, Contas, Estudos) têm pasta própria e continuam abertos. Se faltar alguma janela, **Ctrl+Shift+T** traz de volta.
+Os dois:
+
+1. rodam `sessao guardar`, que guarda uma cópia das abas;
+2. anotam as opções com que cada Chrome estava aberto (`--user-data-dir`, `--class`…), sem os endereços (senão o PUC abriria o Teams duas vezes);
+3. fecham o Chrome e, se ele não fechar em 15 segundos, forçam;
+4. reabrem cada um com as mesmas opções e `--restore-last-session`. O Arrua volta sempre com a rolagem pela rodinha (`--enable-blink-features=MiddleClickAutoscroll`).
+
+Se faltar alguma janela, **Ctrl+Shift+T** traz de volta.
 
 ### 🔔 Aviso no celular quando o PC liga
 

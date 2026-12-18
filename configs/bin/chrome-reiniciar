@@ -1,14 +1,32 @@
 #!/bin/bash
-# Fecha o Chrome Arrua (perfil Default, mesmo travado) e reabre com todas as abas de antes.
-# Os outros Chromes (PUC, UFPR, Contas, Estudos) têm --user-data-dir próprio e não são tocados.
-principal() {  # processo principal do Chrome Arrua: sem --type= e sem --user-data-dir
-  pgrep -a -x chrome | grep -v -e '--type=' -e '--user-data-dir=' | awk '{print $1}'
+# Fecha o Chrome (mesmo travado) e reabre com todas as abas de antes.
+#   chrome-reiniciar          só o Chrome Arrua (perfil Default)
+#   chrome-reiniciar --todos  todos os Chromes abertos (Arrua, PUC, UFPR, Contas, Estudos)
+# Cada Chrome volta com as mesmas opções com que estava aberto, mais --restore-last-session.
+todos=0; [ "$1" = "--todos" ] && todos=1
+
+principais() {  # processos principais (sem --type=); sem --todos, só o que não tem --user-data-dir
+  pgrep -a -x chrome | grep -v -e '--type=' | { [ $todos = 1 ] && cat || grep -v -e '--user-data-dir='; }
 }
-notify-send -i google-chrome "Reiniciando o Chrome" "Guardando as abas e fechando..." 2>/dev/null
+
+[ $todos = 1 ] && quem="todos os Chromes" || quem="o Chrome Arrua"
+notify-send -i google-chrome "Reiniciando $quem" "Guardando as abas e fechando..." 2>/dev/null
 sessao guardar >/dev/null 2>&1
-pids=$(principal)
+
+# guarda as opções de cada um (só o que começa com --, sem endereços) antes de fechar
+mapfile -t opcoes < <(principais | while read -r pid exe args; do
+  printf '%s\n' "$(for a in $args; do [[ $a == --* && $a != --restore-last-session ]] && printf '%s ' "$a"; done)"
+done)
+[ ${#opcoes[@]} = 0 ] && opcoes=("--enable-blink-features=MiddleClickAutoscroll --profile-directory=Default ")
+
+pids=$(principais | awk '{print $1}')
 [ -n "$pids" ] && kill -TERM $pids
-for i in $(seq 1 15); do [ -z "$(principal)" ] && break; sleep 1; done
-pids=$(principal); [ -n "$pids" ] && { kill -KILL $pids; sleep 2; }
-setsid google-chrome --enable-blink-features=MiddleClickAutoscroll \
-  --profile-directory=Default --restore-last-session >/dev/null 2>&1 &
+for i in $(seq 1 15); do [ -z "$(principais)" ] && break; sleep 1; done
+pids=$(principais | awk '{print $1}'); [ -n "$pids" ] && { kill -KILL $pids; sleep 2; }
+
+for o in "${opcoes[@]}"; do
+  # o Arrua sempre volta com a rolagem pela rodinha
+  [[ $o != *--user-data-dir=* && $o != *MiddleClickAutoscroll* ]] && o="--enable-blink-features=MiddleClickAutoscroll $o"
+  setsid google-chrome $o --restore-last-session >/dev/null 2>&1 &
+  sleep 1
+done

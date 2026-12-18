@@ -165,7 +165,7 @@ cp $C/systemd/sessao-guardar.service $C/systemd/sessao-guardar.timer ~/.config/s
 systemctl --user daemon-reload
 systemctl --user enable --now sessao-guardar.timer
 D="$(xdg-user-dir DESKTOP)"
-for par in "sessao-guardar:Sessão - guardar antes de desligar" "sessao-voltar:Sessão - voltar de onde parei" "reiniciar-chrome:Reiniciar Chrome"; do
+for par in "sessao-guardar:Sessão - guardar antes de desligar" "sessao-voltar:Sessão - voltar de onde parei" "reiniciar-chrome:Reiniciar Chrome Arrua" "reiniciar-todos-chromes:Reiniciar todos os Chromes"; do
   cp "$C/aplicativos/${par%%:*}.desktop" "$D/${par#*:}.desktop"; chmod +x "$D/${par#*:}.desktop"
   gio set "$D/${par#*:}.desktop" metadata::trusted true 2>/dev/null || true
 done

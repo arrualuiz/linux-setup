@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Reiniciar Chrome
-Comment=Fecha o Chrome travado e reabre com todas as abas
+Name=Reiniciar Chrome Arrua
+Comment=Fecha o Chrome Arrua travado e reabre com todas as abas
 Exec=/home/arrua/.local/bin/chrome-reiniciar
 Icon=view-refresh
 Terminal=false

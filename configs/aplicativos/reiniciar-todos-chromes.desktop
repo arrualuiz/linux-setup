@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Reiniciar todos os Chromes
+Comment=Fecha todos os Chromes (Arrua, PUC, UFPR, Contas, Estudos) e reabre com todas as abas
+Exec=/home/arrua/.local/bin/chrome-reiniciar --todos
+Icon=view-refresh
+Terminal=false
