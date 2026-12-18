@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Sessão - guardar antes de desligar
+Comment=Guarda as janelas abertas
+Exec=bash -c "/home/arrua/.local/bin/sessao guardar; read -p 'Enter para fechar'"
+Icon=document-save
+Terminal=true

@@ -171,6 +171,26 @@ Atalho **Limpar o PC** na área de trabalho (dois cliques), que roda o `limpar-p
 
 Se o atalho sumir, é um `.desktop` com `Exec=gnome-terminal --title="Limpar o PC" -- bash ~/dev/linux-setup/limpar-pc.sh` e ícone `edit-clear-all`.
 
+### 💾 Sessão: reabrir tudo depois de desligar (17/12/2026)
+
+O **`sessao`** (`configs/bin/sessao`) fotografa o que está aberto e reabre depois. Dois atalhos na área de trabalho:
+
+- **Sessão - guardar antes de desligar** (`sessao guardar`): guarda as janelas do Chrome (e copia as sessões dele), as pastas abertas no VS Code, os textos do xed que não foram salvos e as conversas do Claude no terminal.
+- **Sessão - voltar de onde parei** (`sessao voltar`): reabre tudo. `sessao voltar --ensaio` só mostra o que faria.
+- **Timer `sessao-guardar`**: guarda sozinho a cada 10 minutos (`sessao guardar --auto`). Depois que o PC liga, o primeiro "guardar" separa o ponto de antes de desligar em `ponto-anterior.json`, e o primeiro "voltar" usa sempre esse.
+- Tudo fica em `~/.local/share/sessao`, só neste PC. Os contêineres do Docker e os serviços voltam sozinhos.
+- Testei reiniciando o PC de verdade em 17/12: voltaram 5 janelas do Chrome com 43 abas, 3 VS Code, o texto do xed e o terminal. **Problema conhecido:** as janelas do Chrome voltam sem estar maximizadas.
+
+### 🔄 Reiniciar o Chrome travado (18/12/2026)
+
+Atalho **Reiniciar Chrome** na área de trabalho (`configs/bin/chrome-reiniciar`). Fiz depois que o Chrome travou com muita aba aberta. Ele:
+
+1. roda `sessao guardar` (guarda uma cópia das abas);
+2. fecha o Chrome e, se ele não fechar em 15 segundos, força;
+3. abre de novo com `--restore-last-session` e a rolagem pela rodinha ligada (`--enable-blink-features=MiddleClickAutoscroll`), igual ao atalho do Chrome Arrua.
+
+Só fecha o Chrome Arrua: ele procura o processo principal do `chrome` que não tem `--user-data-dir`. Os outros Chromes (PUC, UFPR, Contas, Estudos) têm pasta própria e continuam abertos. Se faltar alguma janela, **Ctrl+Shift+T** traz de volta.
+
 ### 🔔 Aviso no celular quando o PC liga
 
 O **`avisa-pc-ligou`** é um serviço do usuário que manda uma notificação pelo app **ntfy** quando o PC liga e também quando acorda da suspensão, que é o mais comum aqui. O aviso diz a hora e quanto tempo ele ficou suspenso. Sem internet na hora, ele espera e manda depois, com a hora certa.
@@ -286,7 +306,7 @@ No teclado HyperX Alloy Core RGB, volume e mudo funcionavam, mas tocar/pausar, p
 | `aplicar-configuracoes.sh` | Barras, Pomodoro, setinha da bandeja, saída de som, atalhos, ícones, lançadores, som, energia, aceleração de vídeo |
 | `configs/cinnamon/` | Barras de tarefas (16/17.json), painéis, atalhos (`atalhos.dconf`), setinha da bandeja (`setinha/`), relógio (`relogio/`), applet de trocar a saída de som (`saida-de-som/`), sino de notificações (`notificacoes/`) |
 | `configs/aplicativos/` + `configs/icones/` | Lançadores dos Chromes (Arrua, PUC, UFPR, Contas e Estudos), do Jupyter, do Paseo e dos projetos (`projeto-*.desktop`) |
-| `configs/bin/` | Scripts dos atalhos: `smile-auto-fechar` (Super + .) e `abrir-projeto` (atalhos de projeto) e `pastas-de-projetos` (pastas "Últimos projetos" e "Faculdade", e os atalhos dos sites) e `teclas-de-midia` (tocar/pausar, próxima e anterior no player certo) |
+| `configs/bin/` | Scripts dos atalhos: `smile-auto-fechar` (Super + .) e `abrir-projeto` (atalhos de projeto) e `pastas-de-projetos` (pastas "Últimos projetos" e "Faculdade", e os atalhos dos sites) e `teclas-de-midia` (tocar/pausar, próxima e anterior no player certo) e `sessao` e `chrome-reiniciar` (ver [Sessão](#-sessão-reabrir-tudo-depois-de-desligar-17122026)) |
 | `configs/wireplumber/` | Nomes amigáveis do som (só serve com o mesmo hardware) |
 | `configs/autostart/` | CopyQ abrindo junto com o sistema |
-| `configs/systemd/` | Serviços do `vigia-temperatura` e do `avisa-pc-ligou` |
+| `configs/systemd/` | Serviços do `vigia-temperatura` e do `avisa-pc-ligou`, e o timer do `sessao-guardar` |

@@ -1,0 +1,9 @@
+[Unit]
+Description=Guarda o que está aberto na tela a cada 10 minutos
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

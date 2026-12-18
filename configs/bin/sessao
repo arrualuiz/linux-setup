@@ -1,0 +1,206 @@
+#!/usr/bin/python3
+"""Guarda o que está aberto na tela e reabre depois de desligar o PC.
+
+  sessao guardar          fotografa janelas, abas do Chrome, textos do xed e conversas
+  sessao guardar --auto   o mesmo, calado e sem copiar o Chrome (timer sessao-guardar, a cada 10 min)
+  sessao voltar           reabre tudo
+  sessao voltar --ensaio  só mostra o que faria
+
+Ao ligar o PC, o primeiro "guardar" separa o ponto de antes em ponto-anterior.json: assim o timer
+não passa por cima dele, e o primeiro "voltar" depois de ligar usa sempre o de antes de desligar.
+
+Fica tudo em ~/.local/share/sessao (só neste PC).
+"""
+import glob, json, os, shutil, subprocess, sys, time
+from datetime import datetime
+
+CASA = os.path.expanduser("~")
+PASTA = f"{CASA}/.local/share/sessao"
+PONTO = f"{PASTA}/ponto.json"
+ANTERIOR = f"{PASTA}/ponto-anterior.json"
+VOLTOU = f"{PASTA}/voltou-nesta-ligada"
+LIGADA = open("/proc/sys/kernel/random/boot_id").read().strip()
+CHROME = f"{CASA}/.config/google-chrome/Default/Sessions"
+CODE = f"{CASA}/.config/Code/User/globalStorage/storage.json"
+
+
+def saida(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+
+def janelas():
+    lista = []
+    for linha in saida("wmctrl", "-lpGx").splitlines():
+        p = linha.split(None, 9)
+        if len(p) < 10 or p[1] == "-1" or "nemo-desktop" in p[7]:
+            continue
+        lista.append({"id": p[0], "area": int(p[1]) + 1, "pos": [int(n) for n in p[3:7]],
+                      "classe": p[7], "titulo": p[9]})
+    return lista
+
+
+def textos_xed():
+    import gi
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+    achados = []
+
+    def anda(no, nivel=0):
+        if no is None or nivel > 25:
+            return
+        if no.get_role_name() == "text":
+            n = Atspi.Text.get_character_count(no)
+            texto = Atspi.Text.get_text(no, 0, n) if n else ""
+            if texto.strip() and texto not in achados:
+                achados.append(texto)
+        for i in range(no.get_child_count()):
+            anda(no.get_child_at_index(i), nivel + 1)
+
+    mesa = Atspi.get_desktop(0)
+    for i in range(mesa.get_child_count()):
+        app = mesa.get_child_at_index(i)
+        if app and app.get_name() == "xed":
+            anda(app)
+    return achados
+
+
+def conversas():
+    lista = []
+    for arq in glob.glob(f"{CASA}/.claude/sessions/*.json"):
+        try:
+            d = json.load(open(arq))
+        except ValueError:
+            continue
+        if os.path.exists(f"/proc/{d['pid']}"):
+            lista.append({"id": d["sessionId"], "pasta": d["cwd"], "onde": d.get("entrypoint", "")})
+    return lista
+
+
+def le(arq):
+    try:
+        return json.load(open(arq))
+    except (OSError, ValueError):
+        return {}
+
+
+def ja_voltou():
+    return os.path.exists(VOLTOU) and open(VOLTOU).read().strip() == LIGADA
+
+
+def guarda_texto(texto, i):
+    """Aproveita a cópia se o texto já estiver guardado; senão, um arquivo por ligada do PC."""
+    for arq in glob.glob(f"{PASTA}/texto-*.txt"):
+        if open(arq).read() == texto:
+            return arq
+    arq = f"{PASTA}/texto-{LIGADA[:8]}-{i}.txt"
+    with open(arq, "w") as f:
+        f.write(texto)
+    return arq
+
+
+def guardar(auto=False):
+    os.makedirs(PASTA, mode=0o700, exist_ok=True)
+    os.chmod(PASTA, 0o700)
+    agora = datetime.now()
+    ponto = {"quando": agora.strftime("%d/%m/%Y %H:%M"), "ligada": LIGADA,
+             "janelas": janelas(), "conversas": conversas()}
+    if auto and not ponto["janelas"]:
+        return print("Nada aberto: mantive o ponto que já existia.")
+    try:
+        estado = json.load(open(CODE)).get("windowsState", {})
+        abertas = estado.get("openedWindows", []) + [estado.get("lastActiveWindow", {})]
+        ponto["vscode"] = list(dict.fromkeys(
+            j["folder"].replace("file://", "") for j in abertas if j.get("folder")))
+    except (OSError, ValueError):
+        ponto["vscode"] = []
+    ponto["textos"] = []
+    if any("xed" in j["classe"].lower() for j in ponto["janelas"]):
+        try:
+            for i, texto in enumerate(textos_xed(), 1):
+                arq = guarda_texto(texto, i)
+                if arq not in ponto["textos"]:
+                    ponto["textos"].append(arq)
+        except Exception as e:
+            print(f"⚠️ Não li os textos do xed ({e}): salve à mão antes de desligar.")
+    if os.path.isdir(CHROME) and not auto:
+        shutil.copytree(CHROME, f"{PASTA}/chrome-sessions", dirs_exist_ok=True)
+    antes = le(PONTO)
+    if antes and antes.get("ligada") != LIGADA:
+        shutil.copy2(PONTO, ANTERIOR)
+    with open(PONTO + ".novo", "w") as f:
+        json.dump(ponto, f, ensure_ascii=False, indent=1)
+    os.replace(PONTO + ".novo", PONTO)
+    print(f"📌 Ponto guardado em {ponto['quando']}")
+    if auto:
+        return
+    for j in ponto["janelas"]:
+        print(f"  área {j['area']} · {j['titulo']}")
+    print(f"  VS Code: {', '.join(os.path.basename(p) for p in ponto['vscode'])}")
+    print(f"  textos do xed: {len(ponto['textos'])} · conversas do Claude: {len(ponto['conversas'])}")
+
+
+def voltar(ensaio):
+    if not os.path.exists(PONTO):
+        sys.exit("Nenhum ponto guardado ainda: rode 'sessao guardar'.")
+    p = le(PONTO)
+    if p.get("ligada") == LIGADA and not ja_voltou() and os.path.exists(ANTERIOR):
+        p = le(ANTERIOR)
+    if not p:
+        sys.exit("O ponto guardado não abriu: rode 'sessao guardar' de novo.")
+    if not ensaio:
+        with open(VOLTOU, "w") as f:
+            f.write(LIGADA)
+    print(f"↩️ Voltando ao ponto de {p['quando']}")
+
+    def abre(*cmd):
+        print("  ", " ".join(cmd))
+        if not ensaio:
+            subprocess.Popen(cmd, start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(2)
+
+    classes = " ".join(j["classe"].lower() for j in p["janelas"])
+    if "google-chrome" in classes:
+        if any("google-chrome" in j["classe"].lower() for j in janelas()):
+            print("   Chrome já está aberto: se faltar aba, Ctrl+Shift+T traz as janelas de volta.")
+        else:
+            abre("google-chrome", "--enable-blink-features=MiddleClickAutoscroll",
+                 "--profile-directory=Default", "--restore-last-session")
+    for pasta in p["vscode"]:
+        abre("code", pasta)
+    for arq in p["textos"]:
+        abre("xed", arq)
+    for c in p["conversas"]:
+        if c["onde"] == "cli":
+            abre("gnome-terminal", f"--working-directory={c['pasta']}", "--", "bash", "-ic",
+                 f"claude --resume {c['id']}; exec bash")
+    if ensaio:
+        return
+    # Espera o VS Code abrir e põe cada janela dele no monitor e na área em que estava
+    faltam = [j for j in p["janelas"] if "visualstudio" in j["classe"].lower().replace(".", "")
+              or "vscode" in j["classe"].lower()]
+    for _ in range(30):
+        for j in list(faltam):
+            fim = " - ".join(j["titulo"].split(" - ")[-2:])
+            for a in janelas():
+                if a["titulo"].endswith(fim):
+                    x, y, larg, alt = j["pos"]
+                    if x >= 1920 * 2:  # o wmctrl devolve x em dobro no segundo monitor
+                        x //= 2
+                    subprocess.run(["wmctrl", "-ir", a["id"], "-b", "remove,maximized_vert,maximized_horz"])
+                    subprocess.run(["wmctrl", "-ir", a["id"], "-e", f"0,{x},{max(y, 0)},{larg},{alt}"])
+                    subprocess.run(["wmctrl", "-ir", a["id"], "-b", "add,maximized_vert,maximized_horz"])
+                    subprocess.run(["wmctrl", "-ir", a["id"], "-t", str(j["area"] - 1)])
+                    faltam.remove(j)
+                    break
+        if not faltam:
+            break
+        time.sleep(1)
+
+
+acao = sys.argv[1] if len(sys.argv) > 1 else ""
+if acao == "guardar":
+    guardar("--auto" in sys.argv)
+elif acao == "voltar":
+    voltar("--ensaio" in sys.argv)
+else:
+    print(__doc__)

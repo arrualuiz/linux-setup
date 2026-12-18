@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Sessão - voltar de onde parei
+Comment=Reabre as janelas guardadas
+Exec=bash -c "/home/arrua/.local/bin/sessao voltar; sleep 3"
+Icon=document-open-recent
+Terminal=true

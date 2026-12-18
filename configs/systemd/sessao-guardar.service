@@ -1,0 +1,6 @@
+[Unit]
+Description=Guarda o que está aberto na tela
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sessao guardar --auto

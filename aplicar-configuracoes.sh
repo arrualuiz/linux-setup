@@ -160,5 +160,15 @@ systemctl --user daemon-reload
 systemctl --user enable avisa-pc-ligou.service
 systemctl --user restart avisa-pc-ligou.service
 
+echo "==> Sessão: guarda as janelas a cada 10 min e põe os botões Sessão e Reiniciar Chrome na área de trabalho"
+cp $C/systemd/sessao-guardar.service $C/systemd/sessao-guardar.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now sessao-guardar.timer
+D="$(xdg-user-dir DESKTOP)"
+for par in "sessao-guardar:Sessão - guardar antes de desligar" "sessao-voltar:Sessão - voltar de onde parei" "reiniciar-chrome:Reiniciar Chrome"; do
+  cp "$C/aplicativos/${par%%:*}.desktop" "$D/${par#*:}.desktop"; chmod +x "$D/${par#*:}.desktop"
+  gio set "$D/${par#*:}.desktop" metadata::trusted true 2>/dev/null || true
+done
+
 echo
 echo "Pronto! Faça logout e login (ou reinicie) para tudo aparecer certinho."
