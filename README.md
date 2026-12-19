@@ -96,7 +96,7 @@ Serve de guia caso eu formate ou troque de PC, e de diário dos problemas que j�
 
 ## 🎨 Aparência e barra de tarefas
 
-- **Efeitos visuais desligados**, desde a época da GT 420.
+- **Tema Mint-Y-Dark-Teal, ícones Yaru escuros e cursor Bibata**, com os efeitos visuais ligados (desde a RTX 2060; na época da GT 420 ficavam desligados). Tudo isso, mais a repetição do teclado, as notificações embaixo por 4 s e a área de trabalho com a lixeira e sem o ícone do computador, fica em `configs/cinnamon/aparencia.dconf`.
 - **Duas barras, uma por monitor**, no estilo Windows 10:
   - Monitor 1: menu + apps fixados + setinha ^ + rede + saída de som 🎧/🔊 + volume + relógio (duas linhas).
   - Monitor 2: menu + só as janelas abertas nele + saída de som 🎧/🔊 + volume + relógio.
@@ -137,7 +137,7 @@ Serve de guia caso eu formate ou troque de PC, e de diário dos problemas que j�
 | **zram** (8 GB, zstd, prioridade 100) | `/etc/systemd/zram-generator.conf` (pacote `systemd-zram-generator`) | Swap comprimida dentro da própria RAM (uns 3 pra 1), muito mais rápida que o `/swapfile` no SSD, que fica de reserva só pra quando o zram encher. Entrou em 12/11/2026: com o Chrome cheio de abas, o PC tinha gravado 4,3 GB no swap do SSD nos primeiros 25 min ligado, e é isso que trava ao voltar pra uma aba velha. |
 | `vm.swappiness=180` e mais 3 | `/etc/sysctl.d/99-desempenho.conf` | Com o zram, usar swap é barato, então o sistema manda pra lá o que está parado e guarda RAM pro que estou usando (valores do ArchWiki pra zram; antes era `swappiness=10`, pensado pro swap no SSD). |
 | Perfil de energia **desempenho** | `powerprofilesctl set performance` | Turbo mais agressivo. |
-| Efeitos visuais desligados | Cinnamon | Menos trabalho para a placa de vídeo. |
+| Efeitos visuais (ligados desde a RTX 2060) | Cinnamon | Com placa de vídeo fraca, desligar em Configurações > Efeitos. |
 
 Os cinco primeiros ficam em `ajustar-sistema.sh` e os dois últimos em `aplicar-configuracoes.sh`. Para conferir depois de reiniciar:
 ```bash
@@ -310,9 +310,22 @@ No teclado HyperX Alloy Core RGB, volume e mudo funcionavam, mas tocar/pausar, p
 | `ajustar-sistema.sh` | Boot (GRUB), nome do PC, zram (swap comprimida na RAM), remoção de sobras de notebook (precisa de `sudo`) |
 | `limpar-pc.sh` | Faxina de dois cliques (atalho **Limpar o PC** na área de trabalho): ver [Limpar o PC](#-limpar-o-pc) |
 | `aplicar-configuracoes.sh` | Barras, Pomodoro, setinha da bandeja, saída de som, atalhos, ícones, lançadores, som, energia, aceleração de vídeo |
-| `configs/cinnamon/` | Barras de tarefas (16/17.json), painéis, atalhos (`atalhos.dconf`), setinha da bandeja (`setinha/`), relógio (`relogio/`), applet de trocar a saída de som (`saida-de-som/`), sino de notificações (`notificacoes/`) |
+| `configs/cinnamon/` | Barras de tarefas (16/17.json), painéis e favoritos do menu (`paineis.txt`), atalhos (`atalhos.dconf`), tema, ícones, cursor, efeitos, teclado e notificações (`aparencia.dconf`), setinha da bandeja (`setinha/`), relógio (`relogio/`), applet de trocar a saída de som (`saida-de-som/`), sino de notificações (`notificacoes/`) |
 | `configs/aplicativos/` + `configs/icones/` | Lançadores dos Chromes (Arrua, PUC, UFPR, Contas e Estudos), do Jupyter, do Paseo e dos projetos (`projeto-*.desktop`) |
 | `configs/bin/` | Scripts dos atalhos: `smile-auto-fechar` (Super + .) e `abrir-projeto` (atalhos de projeto) e `pastas-de-projetos` (pastas "Últimos projetos" e "Faculdade", e os atalhos dos sites) e `teclas-de-midia` (tocar/pausar, próxima e anterior no player certo) e `sessao` e `chrome-reiniciar` (ver [Sessão](#-sessão-reabrir-tudo-depois-de-desligar-17122026)) |
 | `configs/wireplumber/` | Nomes amigáveis do som (só serve com o mesmo hardware) |
-| `configs/autostart/` | CopyQ abrindo junto com o sistema |
+| `configs/autostart/` | Abrem junto com o sistema: CopyQ, ilha do Jarvis e `rolagem-botao-do-meio.sh` (segurar a rodinha e mover o mouse rola a página) |
 | `configs/systemd/` | Serviços do `vigia-temperatura` e do `avisa-pc-ligou`, e o timer do `sessao-guardar` |
+
+## Quando eu mudo alguma configuração na tela (19/12/2026)
+
+Na passagem pro SSD PNY, o `aplicar-configuracoes.sh` estava parado no tempo: faltavam 4 atalhos (Super+P, Super+J, Super+Shift+J, Super+R), os apps fixados nas barras tinham mudado e o tema, os ícones, o cursor, o teclado, as notificações e 2 programas de início nunca tinham sido guardados. Trouxe tudo do disco antigo e regravei os arquivos a partir do PC. Para não acontecer de novo, depois de mexer em algo pelas Configurações:
+
+```bash
+cd ~/dev/linux-setup
+dconf dump /org/cinnamon/desktop/keybindings/ > configs/cinnamon/atalhos.dconf     # atalhos
+cp ~/.config/cinnamon/spices/grouped-window-list@cinnamon.org/1[67].json configs/cinnamon/   # apps fixados
+```
+
+e, se for tema, ícones, efeitos, teclado ou notificações, trocar o valor no `configs/cinnamon/aparencia.dconf` (`dconf read /org/cinnamon/...` mostra o valor de agora).
+

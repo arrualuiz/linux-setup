@@ -366,13 +366,17 @@
             "org.gnome.Terminal.desktop"
         ],
         "value": [
+            "com.microsoft.VSCode.desktop",
             "nemo.desktop",
-            "org.gnome.SystemMonitor.desktop",
-            "com.github.maoschanz.drawing.desktop",
-            "org.gnome.Screenshot.desktop",
-            "org.gnome.Terminal.desktop",
+            "org.x.editor.desktop",
             "sublime_text.desktop",
-            "org.x.editor.desktop"
+            "com.github.maoschanz.drawing.desktop",
+            "org.gnome.Calculator.desktop",
+            "org.gnome.Terminal.desktop",
+            "org.gnome.SystemMonitor.desktop",
+            "net.nokyan.Resources.desktop:flatpak",
+            "com.spotify.Client.desktop:flatpak",
+            "chrome-pessoal.desktop"
         ]
     },
     "__md5__": "3df0dfb46c743f29a6405292b645807a"

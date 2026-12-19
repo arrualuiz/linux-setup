@@ -8,11 +8,14 @@ C=configs
 A=~/.local/share/applications
 D="$(xdg-user-dir DESKTOP)"
 
-echo "==> Efeitos visuais desligados (PC fica mais leve)"
-for k in desktop-effects desktop-effects-workspace desktop-effects-on-dialogs desktop-effects-on-menus enable-vfade startup-animation; do
-  gsettings set org.cinnamon $k false 2>/dev/null || true
-done
-gsettings set org.cinnamon.desktop.interface enable-animations false
+echo "==> Aparência: tema Mint-Y-Dark-Teal, ícones Yaru escuros, cursor Bibata, efeitos, teclado e notificações"
+# Com a RTX 2060 e o driver da NVIDIA os efeitos ficam ligados; sem placa de vídeo, desligar em Configurações > Efeitos
+dconf load / < $C/cinnamon/aparencia.dconf
+mkdir -p ~/.icons/default
+printf '[icon theme]\nInherits=Bibata-Modern-Classic\n' > ~/.icons/default/index.theme
+# Papel de parede: a foto fica nos Downloads (não vai pro git); se ela existir, vale
+fundo="$HOME/Downloads/thomas-griggs-SwYEM-jLNTI-unsplash.jpg"
+[ -f "$fundo" ] && gsettings set org.cinnamon.desktop.background picture-uri "file://$fundo"
 
 echo "==> Lançadores do Chrome (Arrua, PUC, UFPR, Contas e Estudos), do Jupyter, do Paseo e dos projetos"
 mkdir -p $A ~/.local/share/icons/chrome-perfis
@@ -116,7 +119,7 @@ d=~/.config/cinnamon/spices/calendar@cinnamon.org
 mkdir -p $d
 cp $C/cinnamon/relogio/13.json $C/cinnamon/relogio/20.json $d/
 
-echo "==> Atalhos de teclado (Print, Shift+Print, Super+V, Super+., Super+Y, Super+Tab, Ctrl+Alt+P, teclas de mídia)"
+echo "==> Atalhos de teclado (Print, Shift+Print, Super+V, Super+., Super+Y, Super+P, Super+J, Super+Shift+J, Super+R, Super+Tab, Ctrl+Alt+P, teclas de mídia)"
 # Scripts dos atalhos (ex.: smile-auto-fechar no Win+.)
 mkdir -p ~/.local/bin && cp $C/bin/* ~/.local/bin/ && chmod +x ~/.local/bin/*
 dconf load /org/cinnamon/desktop/keybindings/ < $C/cinnamon/atalhos.dconf
@@ -129,9 +132,9 @@ cp $C/mpv/mpv.conf ~/.var/app/io.mpv.Mpv/config/mpv/
 xdg-mime default io.mpv.Mpv.desktop video/x-matroska video/mp4 video/x-msvideo video/webm video/quicktime \
   video/mpeg video/x-flv video/x-ms-wmv video/mp2t video/x-m4v video/3gpp
 
-echo "==> CopyQ abrindo junto com o sistema"
+echo "==> Abrem junto com o sistema: CopyQ, ilha do Jarvis e rolagem segurando a rodinha do mouse"
 mkdir -p ~/.config/autostart
-cp $C/autostart/copyq.desktop ~/.config/autostart/
+cp $C/autostart/*.desktop ~/.config/autostart/
 
 echo "==> Nomes amigáveis das saídas de som (só vale com o mesmo hardware)"
 mkdir -p ~/.config/wireplumber/main.lua.d

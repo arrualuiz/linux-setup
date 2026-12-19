@@ -1,5 +1,5 @@
 [/]
-custom-list=['custom0', 'custom1', 'custom2', 'custom3', 'custom4', 'custom5', 'custom6', 'custom7', 'custom8', 'custom9', 'custom10']
+custom-list=['custom0', 'custom1', 'custom2', 'custom3', 'custom4', 'custom5', 'custom6', 'custom7', 'custom8', 'custom9', 'custom10', 'custom11', 'custom12', 'custom13']
 
 [custom-keybindings/custom0]
 binding=['<Primary><Alt>p']
@@ -10,6 +10,26 @@ name='Chrome PUC'
 binding=['Print']
 command='flatpak run org.flameshot.Flameshot gui'
 name='Captura de tela (Flameshot)'
+
+[custom-keybindings/custom10]
+binding=['XF86AudioPrev']
+command='teclas-de-midia anterior'
+name='Anterior no player certo'
+
+[custom-keybindings/custom11]
+binding=['<Super>p']
+command='/home/arrua/.local/bin/projetar'
+name='Projetar (menu das telas)'
+
+[custom-keybindings/custom12]
+binding=['<Super>j']
+command='/home/arrua/.local/bin/jarvis-janela'
+name='Jarvis'
+
+[custom-keybindings/custom13]
+binding=['<Super><Shift>j']
+command='/home/arrua/.local/bin/jarvis-janela voz'
+name='Jarvis voz'
 
 [custom-keybindings/custom2]
 binding=['<Shift>Print']
@@ -51,11 +71,6 @@ binding=['XF86AudioNext']
 command='teclas-de-midia proxima'
 name='Próxima no player certo'
 
-[custom-keybindings/custom10]
-binding=['XF86AudioPrev']
-command='teclas-de-midia anterior'
-name='Anterior no player certo'
-
 [media-keys]
 area-screenshot=@as []
 next=@as []
@@ -66,4 +81,6 @@ screenshot=@as []
 stop=@as []
 
 [wm]
+panel-run-dialog=['<Alt>F2', '<Super>r']
+switch-monitor=['XF86Display']
 switch-to-workspace-up=['<Super>Tab', '<Control><Alt>Up', '<Alt>F1']

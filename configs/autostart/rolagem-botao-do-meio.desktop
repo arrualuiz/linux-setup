@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Rolagem pelo botão do meio
+Exec=/home/arrua/.local/bin/rolagem-botao-do-meio.sh
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

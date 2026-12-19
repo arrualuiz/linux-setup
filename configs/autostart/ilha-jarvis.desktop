@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Ilha do Jarvis
+Comment=A pílula do Jarvis no topo da tela (Super + J)
+Exec=python3 /home/arrua/dev/projetos/rascunhos-e-anotacoes/agentes/equipe/ilha.py
+X-GNOME-Autostart-Delay=15
+X-GNOME-Autostart-enabled=true
