@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reaplica as configurações do Cinnamon, atalhos, ícones e lançadores.
 # Rodar por último (depois dos apps instalados), com:
-#   bash ~/dev/linux-setup/aplicar-configuracoes.sh
+#   bash ~/dev/meu-pc/linux-setup/aplicar-configuracoes.sh
 set -uo pipefail
 cd "$(dirname "$0")"
 C=configs

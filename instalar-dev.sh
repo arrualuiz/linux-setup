@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala ferramentas de programação a partir dos repositórios oficiais.
-# Rodar com: sudo bash ~/dev/linux-setup/instalar-dev.sh
+# Rodar com: sudo bash ~/dev/meu-pc/linux-setup/instalar-dev.sh
 set -euo pipefail
 
 if [ "$(id -u)" -ne 0 ]; then

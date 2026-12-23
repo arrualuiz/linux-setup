@@ -31,13 +31,13 @@ O app sincroniza a pasta inteira nos dois sentidos. Com `node_modules`, `.venv` 
    **Anotar as duas senhas fora do PC** (junto da senha da mala de fuga). Sem elas, o backup não abre.
 4. **Testar sem mandar nada**, e depois a primeira cópia (demora: são uns 20 GB):
    ```bash
-   ~/dev/linux-setup/backup-nuvem/backup-nuvem.sh --dry-run
-   ~/dev/linux-setup/backup-nuvem/backup-nuvem.sh
+   ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.sh --dry-run
+   ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.sh
    ```
 5. **Todo dia às 13h** (ou no boot, se o PC estava desligado):
    ```bash
    mkdir -p ~/.config/systemd/user
-   ln -sf ~/dev/linux-setup/backup-nuvem/backup-nuvem.{service,timer} ~/.config/systemd/user/
+   ln -sf ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.{service,timer} ~/.config/systemd/user/
    systemctl --user daemon-reload && systemctl --user enable --now backup-nuvem.timer
    ```
 

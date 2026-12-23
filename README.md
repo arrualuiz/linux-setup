@@ -26,24 +26,24 @@ Serve de guia caso eu formate ou troque de PC, e de diário dos problemas que j�
 2. **Instalar o Google Chrome**: baixar o `.deb` em google.com/chrome e abrir com dois cliques.
 3. **Trazer esta pasta** de volta:
    ```bash
-   git clone https://github.com/arrualuiz/linux-setup.git ~/dev/linux-setup
+   git clone https://github.com/arrualuiz/linux-setup.git ~/dev/meu-pc/linux-setup
    ```
 4. **Programas que precisam de senha** (VS Code, Sublime, Git, GitHub CLI, Docker, DBeaver, Java 21, qBittorrent):
    ```bash
-   sudo bash ~/dev/linux-setup/instalar-dev.sh
+   sudo bash ~/dev/meu-pc/linux-setup/instalar-dev.sh
    ```
 5. **Programas que não precisam de senha** (Postman, Flameshot, NormCap, CopyQ, Smile, Spotify, Node, Jupyter, JetBrains Toolbox, Paseo, config do Git):
    ```bash
-   bash ~/dev/linux-setup/instalar-usuario.sh
+   bash ~/dev/meu-pc/linux-setup/instalar-usuario.sh
    ```
 6. **Ajustes do sistema** (parâmetros de boot, nome do PC, zram, remoção de sobras de notebook):
    ```bash
-   sudo bash ~/dev/linux-setup/ajustar-sistema.sh
+   sudo bash ~/dev/meu-pc/linux-setup/ajustar-sistema.sh
    ```
 7. **Passos manuais** (ver a seção abaixo).
 8. **Aplicar as configurações** (barras de tarefas, atalhos, ícones, lançadores, energia):
    ```bash
-   bash ~/dev/linux-setup/aplicar-configuracoes.sh
+   bash ~/dev/meu-pc/linux-setup/aplicar-configuracoes.sh
    ```
 9. **Reiniciar o PC.** O grupo do Docker, o nome do PC e os parâmetros de boot só passam a valer depois de reiniciar.
 
@@ -169,7 +169,7 @@ Atalho **Limpar o PC** na área de trabalho (dois cliques), que roda o `limpar-p
 - **No fim mostra:** quanto liberou, se tem atualização esperando, as temperaturas agora e a tendência dos últimos 7 dias contra os 7 anteriores (do histórico do `vigia-temperatura`).
 - **Não mexe:** na lixeira (só mostra o tamanho), nos Downloads, nos projetos e no Playwright.
 
-Se o atalho sumir, é um `.desktop` com `Exec=gnome-terminal --title="Limpar o PC" -- bash ~/dev/linux-setup/limpar-pc.sh` e ícone `edit-clear-all`.
+Se o atalho sumir, é um `.desktop` com `Exec=gnome-terminal --title="Limpar o PC" -- bash ~/dev/meu-pc/linux-setup/limpar-pc.sh` e ícone `edit-clear-all`.
 
 ### 💾 Sessão: reabrir tudo depois de desligar (17/12/2026)
 
@@ -322,7 +322,7 @@ No teclado HyperX Alloy Core RGB, volume e mudo funcionavam, mas tocar/pausar, p
 Na passagem pro SSD PNY, o `aplicar-configuracoes.sh` estava parado no tempo: faltavam 4 atalhos (Super+P, Super+J, Super+Shift+J, Super+R), os apps fixados nas barras tinham mudado e o tema, os ícones, o cursor, o teclado, as notificações e 2 programas de início nunca tinham sido guardados. Trouxe tudo do disco antigo e regravei os arquivos a partir do PC. Para não acontecer de novo, depois de mexer em algo pelas Configurações:
 
 ```bash
-cd ~/dev/linux-setup
+cd ~/dev/meu-pc/linux-setup
 dconf dump /org/cinnamon/desktop/keybindings/ > configs/cinnamon/atalhos.dconf     # atalhos
 cp ~/.config/cinnamon/spices/grouped-window-list@cinnamon.org/1[67].json configs/cinnamon/   # apps fixados
 ```
