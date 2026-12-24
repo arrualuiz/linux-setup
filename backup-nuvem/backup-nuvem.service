@@ -4,6 +4,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=%h/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.sh
+ExecStart="%h/dev/Meu PC/linux-setup/backup-nuvem/backup-nuvem.sh"
 Nice=10
 IOSchedulingClass=idle

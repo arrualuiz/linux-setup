@@ -31,13 +31,13 @@ O app sincroniza a pasta inteira nos dois sentidos. Com `node_modules`, `.venv` 
    **Anotar as duas senhas fora do PC** (junto da senha da mala de fuga). Sem elas, o backup não abre.
 4. **Testar sem mandar nada**, e depois a primeira cópia (demora: são uns 20 GB):
    ```bash
-   ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.sh --dry-run
-   ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.sh
+   ~/dev/Meu PC/linux-setup/backup-nuvem/backup-nuvem.sh --dry-run
+   ~/dev/Meu PC/linux-setup/backup-nuvem/backup-nuvem.sh
    ```
 5. **Todo dia às 13h** (ou no boot, se o PC estava desligado):
    ```bash
    mkdir -p ~/.config/systemd/user
-   ln -sf ~/dev/meu-pc/linux-setup/backup-nuvem/backup-nuvem.{service,timer} ~/.config/systemd/user/
+   ln -sf ~/dev/Meu PC/linux-setup/backup-nuvem/backup-nuvem.{service,timer} ~/.config/systemd/user/
    systemctl --user daemon-reload && systemctl --user enable --now backup-nuvem.timer
    ```
 
@@ -45,7 +45,7 @@ O app sincroniza a pasta inteira nos dois sentidos. Com `node_modules`, `.venv` 
 
 - Último backup: `tail ~/.local/state/backup-nuvem.log`
 - O que tem lá: `rclone ls nuvem-cripto:atual/dev | head`
-- Trazer uma pasta de volta: `rclone copy nuvem-cripto:atual/dev/projetos/financeiro ~/recuperado/financeiro`
+- Trazer uma pasta de volta: `rclone copy nuvem-cripto:atual/dev/Financeiro/financeiro ~/recuperado/financeiro`
 - No Windows (ou em outro PC): instalar o rclone, refazer os passos 2 e 3 com **as mesmas senhas** e usar `rclone copy`.
 
 ## O que não entra

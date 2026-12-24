@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala o que NÃO precisa de senha (fica tudo na pasta do usuário).
-# Rodar DEPOIS do instalar-dev.sh, com: bash ~/dev/meu-pc/linux-setup/instalar-usuario.sh
+# Rodar DEPOIS do instalar-dev.sh, com: bash "$HOME/dev/Meu PC/linux-setup/instalar-usuario.sh"
 set -euo pipefail
 
 echo "==> Flathub (loja de apps Flatpak) para o usuário"
@@ -62,4 +62,4 @@ echo
 echo "Pronto! Próximos passos manuais (ver README.md):"
 echo "  - No Toolbox, instalar IntelliJ, PyCharm e Android Studio"
 echo "  - gh auth login (num terminal normal)"
-echo "  - bash ~/dev/meu-pc/linux-setup/aplicar-configuracoes.sh"
+echo '  - bash "$HOME/dev/Meu PC/linux-setup/aplicar-configuracoes.sh"'

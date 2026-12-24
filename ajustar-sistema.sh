@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ajustes do sistema para este PC (Xeon E5-2620 v3 + Huananzhi X99 + RTX 2060).
 # Precisa de senha. Rodar num terminal normal, com o Chrome fechado:
-#   sudo bash ~/dev/meu-pc/linux-setup/ajustar-sistema.sh
+#   sudo bash "$HOME/dev/Meu PC/linux-setup/ajustar-sistema.sh"
 # Na primeira vez, depois REINICIAR o PC: o nome novo e os parâmetros de boot só valem depois disso.
 # Pode rodar de novo sem problema (não duplica nada).
 set -euo pipefail

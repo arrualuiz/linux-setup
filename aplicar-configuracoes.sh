@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reaplica as configurações do Cinnamon, atalhos, ícones e lançadores.
 # Rodar por último (depois dos apps instalados), com:
-#   bash ~/dev/meu-pc/linux-setup/aplicar-configuracoes.sh
+#   bash "$HOME/dev/Meu PC/linux-setup/aplicar-configuracoes.sh"
 set -uo pipefail
 cd "$(dirname "$0")"
 C=configs
@@ -73,7 +73,7 @@ while IFS='|' read -r pasta nome; do
 done <<EOF
 $HOME/dev/projetos|Projetos
 $HOME/dev/projetos/rascunhos-e-anotacoes|Rascunhos e anotações
-$HOME/dev/site-casamento|Site do casamento
+$HOME/dev/projetos/Casamento Andrie e João/site-casamento|Site do casamento
 $HOME/dev/stigpr-site|Site do STIGPR
 $HOME/dev/faculdade|Faculdade (arquivos)
 $D/Faculdade|Faculdade (atalhos)
