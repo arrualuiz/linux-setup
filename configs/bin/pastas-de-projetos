@@ -51,16 +51,20 @@ done
 F="$D/Faculdade"
 pasta "$F"
 ads=~/dev/faculdade/pucpr/ads
-periodo=$(ls -d $ads/*-periodo 2>/dev/null | sort -V | tail -1)
-for m in "$periodo"/*/; do
-  m=${m%/}; rev=$(ls "$m"/revisao-*.md 2>/dev/null | head -1)
-  # Nome da matéria = título do revisao-*.md ("# Métodos Ágeis em TI — Treinamento"), senão o nome da pasta.
-  nome=$( [ -n "$rev" ] && head -1 "$rev" | sed 's/^# *//; s/ — .*//' )
-  [ -z "$nome" ] && nome=$(basename "$m")
-  p=$(basename "$periodo")
-  atalho "$F/pucpr-$(basename "$m").desktop" "$nome (PUCPR)" "$ads" \
-    "Vamos estudar $nome (PUCPR, ${p%%-*}º período): segue o instrucoes-revisao.md e a pasta ${m#$ads/}."
-done
+# Cada matéria é uma pasta "NN - Nome", com NN = período (00 = geral); o último período é o maior NN.
+# Sem pasta assim, não sai atalho de matéria (com o "*-periodo" da arrumação antiga, que não existe mais,
+# a busca caía no / e saía um atalho por pasta do sistema: bin, boot, etc...).
+ultimo=$(ls -d "$ads"/[0-9][0-9]\ -\ */ 2>/dev/null | sed 's#.*/\([0-9][0-9]\) - [^/]*/$#\1#' | grep -vx 00 | sort -n | tail -1)
+if [ -n "$ultimo" ]; then
+  for m in "$ads/$ultimo - "*/; do
+    m=${m%/}; rev=$(ls "$m"/revisao-*.md "$m"/*/revisao-*.md 2>/dev/null | head -1)
+    # Nome da matéria = título do revisao-*.md ("# Métodos Ágeis em TI — Treinamento"), senão o nome da pasta sem o número.
+    nome=$( [ -n "$rev" ] && head -1 "$rev" | sed 's/^# *//; s/ — .*//' )
+    [ -z "$nome" ] && nome=${m#"$ads/$ultimo - "}
+    atalho "$F/pucpr-$(basename "$m").desktop" "$nome (PUCPR)" "$ads" \
+      "Vamos estudar $nome (PUCPR, $((10#$ultimo))º período): segue o 00 - Geral/instrucoes-revisao.md e a pasta ${m#$ads/}."
+  done
+fi
 ufpr=~/dev/faculdade/ufpr/estatistica
 [ -d "$ufpr" ] && atalho "$F/ufpr.desktop" "Estatística (UFPR)" "$ufpr" \
   "Vamos estudar para a UFPR (Estatística e Ciência de Dados): segue o instrucoes-estudo.md."
@@ -72,7 +76,8 @@ ln -sfn ~/dev/faculdade/ufpr "$F/Arquivos UFPR"
 # A lista fica no caderno (repositório privado) porque alguns endereços não são públicos. Sem o arquivo, nada muda.
 # Eles ficam soltos na área de trabalho (não numa pasta) pra eu arrumar onde quiser, no segundo monitor. Por isso o
 # atalho é reescrito no mesmo arquivo, nunca apagado e criado de novo: a posição que eu escolhi fica presa ao arquivo.
-# Só sai o atalho de site que não está mais na tabela; os daqui têm a linha X-Sites=1, então nada meu é apagado.
+# Só sai o atalho de site que não está mais na tabela; os daqui têm a linha X-Sites=1, então nada meu é apagado
+# (um atalho feito à mão não pode ter essa linha, senão ele sai).
 lista=~/dev/projetos/rascunhos-e-anotacoes/SITES.md
 n_sites=0
 if [ -f "$lista" ]; then
@@ -86,7 +91,9 @@ if [ -f "$lista" ]; then
     [ -z "$url" ] && continue
     icone=${icone:-web-browser}
     dir=${dir/#\~/$HOME}
-    arq="$D/$projeto - $rotulo.desktop"
+    # o atalho que eu guardei numa pasta da área de trabalho ("Pasta Eleições") é reescrito lá, sem cópia solta
+    arq=$(find "$D" -mindepth 2 -maxdepth 2 -name "$projeto - $rotulo.desktop" -print -quit)
+    arq=${arq:-"$D/$projeto - $rotulo.desktop"}
     # o endereço vai entre aspas: o "#" do "#tarefas" é reservado no Exec de um .desktop
     cat > "$arq" <<EOF
 [Desktop Entry]
@@ -101,7 +108,8 @@ StartupNotify=false
 EOF
     marcar "$arq"
     if [ -d "$dir" ] && [ -z "${trabalhar[$dir]}" ]; then
-      arq="$D/$projeto - trabalhar (VS Code).desktop"
+      arq=$(find "$D" -mindepth 2 -maxdepth 2 -name "$projeto - trabalhar (VS Code).desktop" -print -quit)
+      arq=${arq:-"$D/$projeto - trabalhar (VS Code).desktop"}
       atalho "$arq" "$projeto - trabalhar (VS Code)" "$dir" "Vamos continuar o projeto $projeto ($(basename "$dir"))."
       sed -i "s/^Icon=.*/Icon=$icone/" "$arq"
       marcar "$arq"
