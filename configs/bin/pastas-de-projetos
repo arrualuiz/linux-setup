@@ -41,7 +41,7 @@ pasta() {
 
 P="$D/Últimos projetos"
 pasta "$P"
-for g in ~/dev/*/.git ~/dev/*/*/.git ~/dev/projetos/*/*/.git; do
+for g in ~/dev/*/.git ~/dev/*/*/.git ~/dev/projetos/*/*/.git ~/dev/faculdade/pucpr/ads/*/*/.git ~/dev/faculdade/pucpr/ads/*/*/*/.git; do
   repo=${g%/.git}; nome=$(basename "$repo")
   if [ -n "$(git -C "$repo" log -1 --since="$desde" --format=%h 2>/dev/null)" ] || [ -n "$(git -C "$repo" status --porcelain 2>/dev/null)" ]; then
     atalho "$P/$nome.desktop" "$nome" "$repo" "Vamos continuar o projeto $nome." "$(git -C "$repo" log -1 --format=%cI)"
